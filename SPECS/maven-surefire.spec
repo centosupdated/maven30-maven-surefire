@@ -4,7 +4,7 @@
 
 Name:           %{?scl_prefix}%{pkg_name}
 Version:        2.15
-Release:        3.7%{?dist}
+Release:        3.10%{?dist}
 Epoch:          0
 Summary:        Test framework project
 License:        ASL 2.0 and CPL
@@ -15,12 +15,12 @@ Source2:        http://junit.sourceforge.net/cpl-v10.html
 
 BuildArch:      noarch
 BuildRequires:  %{?scl_prefix}apache-commons-lang3
-BuildRequires:  %{?scl_prefix}javapackages-tools
-BuildRequires:  %{?scl_prefix}junit >= 3.8.2
+BuildRequires:  %{?scl_prefix_java_common}javapackages-tools
+BuildRequires:  %{?scl_prefix_java_common}junit >= 3.8.2
 BuildRequires:  %{?scl_prefix}plexus-utils
 BuildRequires:  %{?scl_prefix}testng
 
-BuildRequires:  %{?scl_prefix}maven-local
+BuildRequires:  %{?scl_prefix_java_common}maven-local
 BuildRequires:  %{?scl_prefix}maven-invoker-plugin
 BuildRequires:  %{?scl_prefix}maven-plugin-annotations
 BuildRequires:  %{?scl_prefix}maven-plugin-plugin
@@ -144,6 +144,7 @@ set -e -x
 %files -f .mfiles
 %doc README.TXT
 %doc LICENSE NOTICE cpl-v10.html
+%dir %{_mavenpomdir}/%{pkg_name}
 %dir %{_javadir}/maven-surefire
 
 %files plugin -f .mfiles-surefire-plugin
@@ -157,6 +158,15 @@ set -e -x
 %doc LICENSE NOTICE cpl-v10.html
 
 %changelog
+* Thu Jan 15 2015 Mikolaj Izdebski <mizdebsk@redhat.com> - 0:2.15-3.10
+- Add directory ownership on %%{_mavenpomdir} subdir
+
+* Tue Jan 13 2015 Michael Simacek <msimacek@redhat.com> - 0:2.15-3.9
+- Mass rebuild 2015-01-13
+
+* Tue Jan 06 2015 Michael Simacek <msimacek@redhat.com> - 0:2.15-3.8
+- Mass rebuild 2015-01-06
+
 * Mon May 26 2014 Mikolaj Izdebski <mizdebsk@redhat.com> - 0:2.15-3.7
 - Mass rebuild 2014-05-26
 
